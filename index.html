@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Sunny Kumar Bhardwaj</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Courier New', monospace;
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><defs><radialGradient id="starfield" cx="50%" cy="40%"><stop offset="0%" stop-color="%23ffffff" stop-opacity="0.8"/><stop offset="20%" stop-color="%2300ffff" stop-opacity="0.6"/><stop offset="50%" stop-color="%23004080" stop-opacity="0.4"/><stop offset="100%" stop-color="%23000000" stop-opacity="1"/></radialGradient></defs><rect width="100%" height="100%" fill="url(%23starfield)"/><g opacity="0.8"><circle cx="100" cy="150" r="1" fill="white"/><circle cx="200" cy="100" r="0.5" fill="white"/><circle cx="300" cy="180" r="1.5" fill="white"/><circle cx="450" cy="120" r="0.8" fill="white"/><circle cx="600" cy="200" r="1" fill="white"/><circle cx="750" cy="80" r="0.5" fill="white"/><circle cx="900" cy="160" r="1.2" fill="white"/><circle cx="1050" cy="90" r="0.7" fill="white"/><circle cx="150" cy="300" r="0.8" fill="white"/><circle cx="350" cy="350" r="1" fill="white"/><circle cx="550" cy="320" r="0.6" fill="white"/><circle cx="800" cy="380" r="1.3" fill="white"/><circle cx="1000" cy="340" r="0.9" fill="white"/><circle cx="80" cy="500" r="0.7" fill="white"/><circle cx="280" cy="520" r="1.1" fill="white"/><circle cx="480" cy="480" r="0.5" fill="white"/><circle cx="680" cy="540" r="1" fill="white"/><circle cx="880" cy="510" r="0.8" fill="white"/><circle cx="1080" cy="490" r="1.2" fill="white"/></g><path d="M500,600 Q520,580 540,600 Q560,620 580,600 Q600,580 620,600 L620,700 Q600,720 580,700 Q560,680 540,700 Q520,720 500,700 Z" fill="%23333" opacity="0.6"/><ellipse cx="600" cy="650" rx="50" ry="20" fill="%23ff4444" opacity="0.8"/></svg>');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: #FFD700;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.3);
+    z-index: -1;
+  }
+  
+  @keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  
+  .container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    max-width: 900px;
+    width: 90%;
+    align-items: start;
+  }
+  
+  .card {
+    background: rgba(0, 0, 0, 0.8);
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0px 8px 32px rgba(255, 215, 0, 0.2);
+    border: 2px solid rgba(255, 215, 0, 0.3);
+    backdrop-filter: blur(10px);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0px 12px 40px rgba(255, 215, 0, 0.3);
+  }
+  
+  .profile-card h1 {
+    margin-bottom: 30px;
+    font-size: 2.2em;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+    background: linear-gradient(45deg, #FFD700, #FF69B4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .links-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+  }
+  
+  a {
+    padding: 12px 16px;
+    color: #FF69B4;
+    text-decoration: none;
+    font-weight: bold;
+    border: 2px solid #FF69B4;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    background: rgba(255, 105, 180, 0.1);
+  }
+  
+  a:hover {
+    color: #00FFFF;
+    border-color: #00FFFF;
+    background: rgba(0, 255, 255, 0.2);
+    transform: scale(1.05);
+  }
+  
+  .spotify-card {
+    background: rgba(30, 215, 96, 0.1);
+    border: 2px solid rgba(30, 215, 96, 0.3);
+  }
+  
+  .spotify-card h2 {
+    color: #1ED760;
+    margin-bottom: 20px;
+    font-size: 1.5em;
+  }
+  
+  .spotify-embed {
+    width: 100%;
+    height: 380px;
+    border-radius: 12px;
+    border: none;
+  }
+  
+  .photo-placeholder {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: linear-gradient(45deg, #FFD700, #FF69B4, #00FFFF);
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3em;
+    animation: rotate 10s linear infinite;
+  }
+  
+  @keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  
+  @media (max-width: 768px) {
+    .container {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    
+    .links-grid {
+      grid-template-columns: 1fr;
+    }
+    
+    .card {
+      padding: 20px;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="card profile-card">
+    <div class="photo-placeholder">🎵</div>
+    <h1>Sunny Kumar Bhardwaj</h1>
+    <div class="links-grid">
+      <a href="https://www.instagram.com/anomalysunny?igsh=Mm1qbnVsc2dmOXJl">Instagram</a>
+      <a href="https://boxd.it/6TsbL">Letterboxd</a>
+      <a href="https://www.linkedin.com/in/sunny-kumar-bhardwaj-965599354">LinkedIn</a>
+      <a href="https://x.com/sunnyiitop">X (Twitter)</a>
+      <a href="https://github.com/KSunnYE">GitHub</a>
+      <a href="https://rateyourmusic.com/RateYourMusic">RateYourMusic</a>
+    </div>
+    <a href="https://open.spotify.com/user/31qvtsm6hktlujt6x4vk62xxkggm" style="grid-column: span 2;">Full Spotify Profile</a>
+  </div>
+  
+  <div class="card spotify-card">
+    <h2>🎵 My Music</h2>
+    <div style="margin-bottom: 15px;">
+      <a href="https://open.spotify.com/user/31qvtsm6hktlujt6x4vk62xxkggm?si=79exf4CSQOGIvdjWNayT-g" 
+         style="display: inline-block; padding: 10px 20px; background: #1ED760; color: white; border: none; border-radius: 25px; text-decoration: none; font-weight: bold;">
+        🎵 Follow on Spotify
+      </a>
+    </div>
+    <div style="text-align: left; color: #ccc; font-size: 0.9em; line-height: 1.6;">
+      <p>🎸 Rock & Metal enthusiast</p>
+      <p>🎵 Always discovering new artists</p>
+      <p>🎧 Creating epic playlists</p>
+      <p style="margin-top: 20px; font-style: italic; color: #FFD700;">
+        "Music is the soundtrack to life's greatest moments"
+      </p>
+    </div>
+  </div>
+</div>
+</body>
+</html>
